@@ -6,7 +6,7 @@
   import { mainGameStore } from '../Stores/MainGameStore'
   import { currentGameStateStore } from '../Stores/CurrentGameStateStore.svelte'
 
-  let { number } = $props<{ number: PerkShowControl }>()
+  let { number }: { number: PerkShowControl } = $props()
 
   const gameStore = mainGameStore()
   const currentGameState = currentGameStateStore()

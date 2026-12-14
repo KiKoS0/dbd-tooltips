@@ -11,12 +11,12 @@
 </script>
 
 <div class="perks_hud {`perks_hud_${currentGameState.hudSize}`}">
-  {#each perksIdxs as i}
+  {#each perksIdxs as i (i)}
     <Perk perkIdx={i} />
   {/each}
 </div>
 <div class="addons_hud {`addons_hud_${currentGameState.hudSize}`}">
-  {#each addonsIdxs as i}
+  {#each addonsIdxs as i (i)}
     <Addon addonIdx={i} />
   {/each}
 </div>

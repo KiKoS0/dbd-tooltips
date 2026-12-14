@@ -17,12 +17,12 @@
     hoveredAddon = null,
     mobileMode = false,
     landscapeMode = false
-  } = $props<{
+  }: {
     disabled?: boolean
     hoveredAddon?: Nullable<Addon>
     mobileMode?: boolean
     landscapeMode?: boolean
-  }>()
+  } = $props()
 
   let hoveredAddonInfo:
     | (Partial<AddonEntry> & {

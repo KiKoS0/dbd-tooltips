@@ -2,12 +2,17 @@
   import { userDataStore } from '../Stores/UserStore.svelte'
   import { getConfig, postConfig } from '../Twitch'
 
-  let { initialized, isUnavailable, isLoading, configEnabledByEBS } = $props<{
+  let {
+    initialized,
+    isUnavailable,
+    isLoading,
+    configEnabledByEBS
+  }: {
     initialized?: boolean
     isUnavailable?: boolean
     isLoading?: boolean
     configEnabledByEBS?: boolean
-  }>()
+  } = $props()
 
   let scale: number | undefined = undefined
   let savedConfig = false
@@ -49,8 +54,7 @@
         <p>Configuration is unavailable.</p>
         <p>
           Please try again later or contact us at
-          <a href="mailto:contact@dbdtwitch.com">contact@dbdtwitch.com</a> if it
-          persists.
+          <a href="mailto:contact@dbdtwitch.com">contact@dbdtwitch.com</a> if it persists.
         </p>
       {:else if initialized}
         {#if !configEnabledByEBS}<p>

@@ -22,12 +22,12 @@
     hoveredPerk = null,
     mobileMode = false,
     landscapeMode = false
-  } = $props<{
+  }: {
     disabled?: boolean
     hoveredPerk?: Nullable<Perk>
     mobileMode?: boolean
     landscapeMode?: boolean
-  }>()
+  } = $props()
 
   const gameStore = mainGameStore()
   const localization = localizationStore()

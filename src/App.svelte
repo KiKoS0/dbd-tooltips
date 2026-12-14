@@ -41,7 +41,7 @@
 
 <Twitch />
 {#if appState.isConfig}
-  <ConfigurationHud>Loading configuration...</ConfigurationHud>
+  <ConfigurationHud />
 {:else if appState.isMobile}
   <MobilePerkView />
 {:else if appState.enabled}

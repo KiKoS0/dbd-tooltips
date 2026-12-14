@@ -20,7 +20,7 @@
         let
           corepack = pkgs.stdenv.mkDerivation {
             name = "corepack";
-            buildInputs = [ pkgs.nodejs_22 ];
+            buildInputs = [ pkgs.nodejs_24 ];
             phases = [ "installPhase" ];
             installPhase = ''
               mkdir -p $out/bin
@@ -33,7 +33,7 @@
             packages = [ corepack ];
 
             nativeBuildInputs = with pkgs; [
-              nodejs_22
+              nodejs_24
               git-cliff
               claude-code
             ];

@@ -8,11 +8,11 @@
     description = '',
     changelogs,
     mobileMode = false
-  } = $props<{
+  }: {
     description?: string
     changelogs?: string
     mobileMode?: boolean
-  }>()
+  } = $props()
 
   let containerRef: HTMLDivElement | undefined
   let descriptionContentHeight = $state(0)
@@ -30,9 +30,9 @@
     if (description || changelogs) {
       const links = containerRef?.getElementsByTagName('a') || []
       Array.from(links).forEach((l) => {
-        const href = l.getAttribute('href')
+        const href = getWikiUrl(l.getAttribute('href') ?? undefined)
         if (href) {
-          l.href = getWikiUrl(href)
+          l.href = href
           l.target = '_blank'
           l.rel = 'noopener noreferrer'
           l.classList.add('wiki-link')

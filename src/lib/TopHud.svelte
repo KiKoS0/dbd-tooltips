@@ -7,7 +7,7 @@
   import { currentGameStateStore } from './Stores/CurrentGameStateStore.svelte'
   import { t } from './I18n'
 
-  let { scale } = $props<{ scale: number }>()
+  let { scale }: { scale: number } = $props()
 
   let visualState = visualStore()
   const currentGameState = currentGameStateStore()

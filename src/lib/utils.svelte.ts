@@ -2,10 +2,8 @@ import { t } from './I18n'
 import type { AddonEntry, PerkEntry } from './Stores/types'
 
 export function getTimeout(ttl: number | string | Date): number {
-  const ttlDate: Date = new Date(ttl)
-  const now: Date = new Date(Date.now())
-  const diff: number = ttlDate.getTime() - now.getTime()
-  return diff
+  const timestamp = typeof ttl === 'string' ? Date.parse(ttl) : Number(ttl)
+  return timestamp - Date.now()
 }
 export const noop = () => false
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Perk } from '../Stores/types'
   import PerkTooltipHud from './PerkTooltipHud.svelte'
 
   let {
@@ -7,6 +8,12 @@
     survivorPerkId = 'Adrenaline',
     mobileMode = false,
     disabled = false
+  }: {
+    actorType?: Perk['actor']
+    killerPerkId?: string
+    survivorPerkId?: string
+    mobileMode?: boolean
+    disabled?: boolean
   } = $props()
 
   const hoveredPerk = $derived({

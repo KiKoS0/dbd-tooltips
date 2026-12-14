@@ -7,7 +7,7 @@
   import { mainGameStore } from '../Stores/MainGameStore'
   import { currentGameStateStore } from '../Stores/CurrentGameStateStore.svelte'
 
-  let { number } = $props<{ number: AddonShowControl }>()
+  let { number }: { number: AddonShowControl } = $props()
 
   let visualState = visualStore()
   const gameStore = mainGameStore()

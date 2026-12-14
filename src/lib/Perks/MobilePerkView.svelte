@@ -104,7 +104,7 @@
         {t('loadout')}
       </div>
       <div class="mobile_perk_hud" style={perkHudStyle}>
-        {#each currentGameState.perks as _, i}
+        {#each currentGameState.perks as _, i (i)}
           <MobilePerk number={perksNumbers[i]} />
         {/each}
       </div>

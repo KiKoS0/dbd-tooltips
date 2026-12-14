@@ -49,7 +49,7 @@ describe('PerkTooltipHud', () => {
   it("shows changelogs of the perk when it's toggled", async () => {
     render(PerkTooltipHud, {
       disabled: false,
-      hoveredPerk: currentPerks[perkIdx]
+      hoveredPerk: { id: 'Adrenaline', actor: 'survivor' }
     })
 
     const changelogsElement = screen.getByTestId('description.changelogs')

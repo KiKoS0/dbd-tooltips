@@ -3,10 +3,13 @@
   import { visualStore } from '../Stores/VisualStore.svelte'
   import type { PerkShowControl } from '../Stores/types'
 
-  let { perkIdx, enabled = true } = $props<{
+  let {
+    perkIdx,
+    enabled = true
+  }: {
     perkIdx: PerkShowControl
     enabled?: boolean
-  }>()
+  } = $props()
 
   let visualState = visualStore()
   const currentGameState = currentGameStateStore()
@@ -24,7 +27,7 @@
     }
   }
 
-  function onClick(e: MouseEvent) {
+  function onClick(e: MouseEvent | KeyboardEvent) {
     if (enabled) {
       e.stopPropagation()
       visualState.pinHud()

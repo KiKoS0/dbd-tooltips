@@ -1,6 +1,6 @@
 <script module>
   import { visualStore } from './../Stores/VisualStore.svelte.ts'
-  import { defineMeta } from '@storybook/addon-svelte-csf'
+  import { defineMeta } from '@storybook/svelte-vite'
   import PerkTooltipHudWrapper from './PerkTooltipHudWrapper.svelte'
 
   import survivorPerkDic from '../../stories/assets/survivor_perks.json'

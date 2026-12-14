@@ -27,22 +27,18 @@ export default defineConfig(({ mode }) => {
       })
     ],
     envDir: './env',
-    esbuild: {
-      pure:
-        mode === 'production'
-          ? ['console.log', 'console.info', 'console.warn', 'console.trace']
-          : undefined,
-      drop: mode === 'production' ? ['console', 'debugger'] : ['debugger']
-    },
     build: {
       sourcemap: mode !== 'development' ? 'hidden' : true,
-      rollupOptions: {
+      rolldownOptions: {
         input: {
-          web: resolve(__dirname, 'video_overlay.html'),
-          mobile: resolve(__dirname, 'mobile.html'),
-          config: resolve(__dirname, 'config.html')
+          web: resolve(import.meta.dirname, 'video_overlay.html'),
+          mobile: resolve(import.meta.dirname, 'mobile.html'),
+          config: resolve(import.meta.dirname, 'config.html')
         },
         output: {
+          minify: {
+            compress: { dropConsole: mode === 'production', dropDebugger: true }
+          },
           assetFileNames: 'assets/[name].[hash][extname]',
           chunkFileNames: 'assets/[name].[hash].js',
           entryFileNames: 'assets/[name].[hash].js'

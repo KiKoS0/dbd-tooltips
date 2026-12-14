@@ -7,12 +7,12 @@
     "resolveJsonModule": true,
     "allowJs": false,
     "isolatedModules": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "strict": true,
     "forceConsistentCasingInFileNames": true,
     "incremental": true,
     "noEmit": true,
-    "types": ["@testing-library/jest-dom"]
+    "types": ["@testing-library/jest-dom/vitest"]
   },
   "include": [
     "src/**/*.d.ts",

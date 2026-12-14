@@ -3,6 +3,7 @@ import type { Nullable } from '../types'
 export type TwitchAuthPayload = {
   token: string
   channelId: string
+  userId?: string
 }
 
 export type TwitchExtensionContext = {
